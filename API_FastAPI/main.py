@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 app = FastAPI()
 
@@ -15,7 +15,10 @@ def home():
 
 @app.get("/vendas/{id_venda}")
 def pegar_venda(id_venda: int):
-    return vendas[id_venda]
+    if id_venda in vendas:
+        return vendas[id_venda]
+    else:
+        raise HTTPException(status_code=404, detail="Venda não encontrada")
 
 
 
